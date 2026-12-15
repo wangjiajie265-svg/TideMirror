@@ -1,0 +1,553 @@
+:root {
+  --bg: #09141c;
+  --panel: #111f29;
+  --ink: #ecf4f6;
+  --muted: #98afb9;
+  --line: #253945;
+  --mint: #7ce9cd;
+  --sand: #ffbb82;
+  color-scheme: dark;
+  font:
+    15px/1.55 "Segoe UI",
+    "Microsoft Yahei",
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+header,
+.brand,
+nav,
+.line,
+.intro,
+.right,
+.seg,
+.switch,
+.pair,
+.presets,
+.modes {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+header,
+main {
+  max-width: 1310px;
+  margin: auto;
+  padding: 19px 28px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 24px;
+  letter-spacing: -1px;
+  font-weight: 720;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--mint);
+}
+button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+button:hover:not(:disabled) {
+  background: #ffffff0c;
+  color: var(--mint);
+}
+:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+.mint {
+  background: var(--mint);
+  color: #10322f;
+}
+.mint:hover:not(:disabled) {
+  background: #a1ffea;
+  color: #10322f;
+}
+nav {
+  gap: 3px;
+}
+#csv,
+#json {
+  background: #172733;
+  margin-left: 6px;
+}
+.intro {
+  margin: 8px 0 22px;
+  align-items: end;
+}
+small,
+#status,
+#tick,
+output,
+#when,
+.pair b,
+.tiny {
+  font:
+    13px/1.5 Consolas,
+    "SFMono-Regular",
+    monospace;
+}
+small {
+  font-size: 11px;
+  color: var(--mint);
+  letter-spacing: 2px;
+}
+h1 {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.4;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.3px;
+}
+#status {
+  color: var(--muted);
+}
+#status:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  margin-right: 8px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.08fr) minmax(340px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+article,
+section,
+dialog {
+  background: var(--panel);
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  padding: 20px 22px;
+}
+article {
+  padding: 16px 18px 18px;
+}
+.seg,
+.presets,
+.modes {
+  border-radius: 12px;
+  background: #0a161f;
+  padding: 4px;
+  gap: 4px;
+}
+.seg button,
+.presets button,
+.modes button,
+.switch button {
+  font-size: 13px;
+  padding: 8px 17px;
+  color: var(--muted);
+  border-radius: 8px;
+}
+.seg button[aria-pressed="true"],
+.presets button[aria-pressed="true"],
+.modes button[aria-pressed="true"] {
+  background: #26444c;
+  color: var(--mint);
+}
+.switch {
+  gap: 2px;
+}
+.switch button {
+  padding: 8px 13px;
+  border: 1px solid transparent;
+}
+.switch button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: #38505b;
+  background: #203340;
+}
+.tank {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  margin: 14px 0 12px;
+  border: 1px solid #26414c;
+}
+canvas {
+  width: 100%;
+  display: block;
+}
+#field,
+#mesh {
+  touch-action: none;
+  cursor: crosshair;
+}
+#mesh {
+  cursor: grab;
+}
+#mesh:active {
+  cursor: grabbing;
+}
+#loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #0b1a23a1;
+}
+.legend,
+.tiny,
+footer,
+#comparison,
+#when {
+  font-size: 13px;
+  color: var(--muted);
+}
+.legend i {
+  display: inline-block;
+  width: 95px;
+  height: 8px;
+  background: linear-gradient(90deg, #5984ff, #082536, #62f3d5);
+  margin: 0 6px;
+  border-radius: 10px;
+}
+.time {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  gap: 17px;
+}
+.slider {
+  position: relative;
+  flex: 1;
+  min-width: 50px;
+  display: flex;
+}
+input[type="range"] {
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+  cursor: pointer;
+}
+#flag {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--sand);
+  pointer-events: none;
+}
+#tick {
+  min-width: 68px;
+  text-align: right;
+}
+#jump {
+  background: #1e3340;
+  font-size: 13px;
+}
+#play {
+  width: 90px;
+}
+aside {
+  display: grid;
+  gap: 16px;
+}
+#gain {
+  font-size: 55px;
+  letter-spacing: -2px;
+  font-weight: 680;
+  line-height: 1.15;
+  color: var(--mint);
+  margin: 12px 0 2px;
+}
+#comparison {
+  margin-bottom: 15px;
+}
+.pair {
+  font-size: 14px;
+  margin: 7px 0;
+  justify-content: start;
+  gap: 8px;
+}
+.pair b {
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 15px;
+}
+.pair:before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--mint);
+}
+.pair.warm:before {
+  background: var(--sand);
+}
+#plot {
+  background: #0b1821;
+  border-radius: 10px;
+  margin: 12px 0 7px;
+  cursor: crosshair;
+}
+.tiny {
+  font-size: 12px;
+}
+#reset {
+  font-size: 13px;
+  padding: 4px 7px;
+  color: var(--mint);
+}
+.presets {
+  margin: 14px 0 10px;
+}
+.presets button,
+.modes button {
+  flex: 1;
+  padding: 7px 0;
+}
+.controls label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 14px;
+  align-items: center;
+  margin: 16px 0 0;
+  row-gap: 8px;
+}
+.controls input {
+  grid-column: span 2;
+}
+output {
+  color: var(--mint);
+}
+.controls .tiny {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  margin-top: 17px;
+}
+footer {
+  margin: 21px auto;
+  text-align: center;
+}
+dialog {
+  max-width: min(580px, 94vw);
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: #040a10ab;
+}
+dialog h3 {
+  font-size: 16px;
+  color: var(--mint);
+  margin: 15px 0 6px;
+}
+dialog p {
+  font-size: 14px;
+  color: #c5d7de;
+  line-height: 1.75;
+  margin: 6px 0;
+}
+@media (max-width: 1100px) {
+  .layout {
+    gap: 13px;
+    grid-template-columns: minmax(0, 1.85fr) minmax(305px, 1fr);
+  }
+  header,
+  main {
+    padding: 17px 19px;
+  }
+  article,
+  section {
+    padding: 14px;
+  }
+  article {
+    position: sticky;
+    top: 10px;
+  }
+  .time {
+    gap: 9px;
+  }
+  .seg button,
+  .switch button {
+    padding: 7px 11px;
+  }
+  #gain {
+    font-size: 45px;
+  }
+}
+@media (max-width: 860px) {
+  .layout {
+    display: block;
+  }
+  article {
+    position: static;
+    margin-bottom: 15px;
+  }
+  aside {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+}
+@media (max-width: 670px) {
+  aside {
+    display: flex;
+    flex-direction: column;
+  }
+  header,
+  main {
+    padding: 14px;
+  }
+  .intro {
+    margin: 2px 0 13px;
+  }
+  h1 {
+    font-size: 27px;
+  }
+  small {
+    font-size: 10px;
+  }
+  .right {
+    display: grid;
+    justify-items: end;
+    gap: 4px;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 21px;
+    gap: 8px;
+  }
+  .brand svg {
+    width: 35px;
+    height: 35px;
+  }
+  button {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .layout article {
+    padding: 11px;
+  }
+  .seg button,
+  .switch button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .seg,
+  .switch {
+    gap: 1px;
+  }
+  .toolbar {
+    gap: 5px;
+  }
+  .legend {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .legend i {
+    width: 55px;
+  }
+  #jump {
+    font-size: 12px;
+    padding: 7px;
+  }
+  #play {
+    width: 65px;
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+  #tick {
+    font-size: 12px;
+    min-width: 57px;
+  }
+  .time {
+    gap: 8px;
+  }
+  .tank {
+    margin: 10px 0;
+  }
+  .controls {
+    order: -1;
+  }
+}
+@media (max-width: 500px) {
+  nav {
+    width: 100%;
+  }
+  #status {
+    font-size: 11px;
+  }
+  .intro {
+    align-items: center;
+  }
+  .right button {
+    padding: 7px 11px;
+  }
+  .layout article {
+    padding: 10px;
+  }
+  .legend i {
+    width: 43px;
+    margin: 0 1px;
+  }
+  header,
+  main {
+    padding: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .seg button,
+  .switch button {
+    font-size: 11px;
+    padding: 6px;
+  }
+  .legend {
+    font-size: 11px;
+  }
+  .time {
+    gap: 5px;
+  }
+  #play {
+    width: 55px;
+  }
+  #jump {
+    font-size: 11px;
+  }
+  small {
+    font-size: 9px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TideMirror · 水波时间反演</title>
+    <style>
+      /* design.css */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="13" fill="#7ae7cf" />
+          <g fill="none" stroke="#112732" stroke-width="2.7" stroke-linecap="round">
+            <path d="M7 15Q14 9 22 15T37 15M7 22Q14 16 22 22T37 22M7 29Q14 23 22 29T37 29" />
+          </g></svg
+        >TideMirror
+      </div>
+      <nav>
+        <button id="why">实验原理</button><button id="csv">信号 CSV ↓</button
+        ><button id="json">实验 JSON ↓</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <small>WAVE LAB　 /　 144 × 96</small>
+          <h1>水波时间反演</h1>
+        </div>
+        <div class="right">
+          <span id="status" role="status"></span><button id="save" class="mint">保存画面 ↓</button>
+        </div>
+      </div>
+      <div class="layout">
+        <article>
+          <div class="line toolbar">
+            <div class="seg">
+              <button data-view="forward">原始波</button
+              ><button data-view="reverse" aria-pressed="true">时间反演</button
+              ><button data-view="shared">共用波形</button>
+            </div>
+            <div class="switch">
+              <button data-look="flat" aria-pressed="true">俯视</button
+              ><button data-look="mesh">立体</button>
+            </div>
+          </div>
+          <div class="tank">
+            <canvas
+              id="field"
+              width="1152"
+              height="768"
+              aria-label="单击水面指定波源，选择画笔后可绘制挡板"
+            ></canvas>
+            <canvas id="mesh" width="1152" height="768" hidden></canvas>
+            <div id="loading" hidden>波场计算中…</div>
+          </div>
+          <div class="line legend">
+            <span>负振幅 <i></i> 正振幅</span><span id="hint"></span>
+          </div>
+          <div class="line time">
+            <button id="play" class="mint">▶ 播放</button>
+            <div class="slider">
+              <input id="time" type="range" min="0" max="418" value="376" aria-label="时间步" />
+              <div id="flag"></div>
+            </div>
+            <span id="tick"></span><button id="jump">回到焦点</button>
+          </div>
+        </article>
+        <aside>
+          <section class="metrics">
+            <div class="line">
+              <h2>目标点振幅</h2>
+              <span id="when"></span>
+            </div>
+            <div id="gain"></div>
+            <p id="comparison"></p>
+            <div class="pair"><span>时间反演</span><b id="peak"></b></div>
+            <div class="pair warm"><span>共用波形</span><b id="uniform"></b></div>
+            <canvas
+              id="plot"
+              width="690"
+              height="180"
+              aria-label="两种回放方式在目标的振幅时间序列"
+            ></canvas>
+            <div class="line tiny"><span>全程轨迹</span><span id="error"></span></div>
+          </section>
+          <section class="controls">
+            <div class="line">
+              <h2>水槽设置</h2>
+              <button id="reset">重置</button>
+            </div>
+            <div class="presets">
+              <button data-layout="reef" aria-pressed="true">礁石</button
+              ><button data-layout="narrows">双闸</button><button data-layout="bay">峡湾</button
+              ><button data-layout="empty">空池</button>
+            </div>
+            <div class="modes">
+              <button data-tool="aim" aria-pressed="true">◎ 选点</button
+              ><button data-tool="pen">＋ 挡板</button><button data-tool="erase">－ 擦除</button>
+            </div>
+            <label
+              >阵元数量<output id="sensorOut"></output
+              ><input type="range" id="sensors" min="1" max="16" value="12"
+            /></label>
+            <label
+              >反演时刻<output id="durationOut"></output
+              ><input type="range" id="duration" min="140" max="540" value="376" step="4"
+            /></label>
+            <label
+              >显示增益<output id="lightOut"></output
+              ><input type="range" id="light" min="25" max="250" value="100"
+            /></label>
+            <div class="line tiny"><span id="connected"></span><span id="coord"></span></div>
+          </section>
+        </aside>
+      </div>
+      <footer>
+        二维离散波动模型 · 所有时间以步计。两种回放使用相同的驱动系数平方和。画面增益只影响显示。
+      </footer>
+    </main>
+    <dialog id="guide">
+      <div class="line">
+        <h2>让水波返回起点</h2>
+        <button id="close">关闭</button>
+      </div>
+      <h3>01　观察</h3>
+      <p>
+        切到原始波，按播放。目标点发出一段短脉冲，左侧的阵元各自记录水面起伏。挡板和池壁会反射水波。再切到时间反演，从第
+        0 步重新播放，波纹会向目标汇合。
+      </p>
+      <h3>02　实验</h3>
+      <p>
+        俯视图中点选新的目标，或按住拖动画出挡板。最左侧保留给阵元。切换立体视图可以观察起伏，拖动改变角度。点击轨迹图定位时刻。两种回放共享显示增益。亮处可能饱和，请用数值比较。
+      </p>
+      <h3>03　比较</h3>
+      <p>
+        时间反演让各阵元倒放自己的记录，共用波形让它们一起倒放所有记录的平均值。两组驱动都按系数平方和归一化，再经过同一个短脉冲滤波。若记录全为零，对应驱动也为零。
+      </p>
+      <p>
+        理想线性模型中，某时刻的目标振幅是驱动与反向脉冲响应的内积。固定驱动范数时，沿着反向响应能达到上界。右侧误差是独立时域回放与这个上界的绝对差。屏幕显示目标值的比率，不保证目标一定是全池的最高点。
+      </p>
+      <h3>04　复核</h3>
+      <p>
+        CSV 包含各通道原始记录、两种驱动和目标轨迹。JSON 保存挡板、参数和对照结果，源码提供独立的 Python
+        复核。空间和时间均为无量纲单位。它是线性教学模型，未模拟真实水深、流速、非线性或能耗。
+      </p>
+    </dialog>
+    <script id="engine">
+      /* core.js */
+    </script>
+    <script>
+      /* surface.js */
+    </script>
+    <script>
+      /* app.js */
+    </script>
+  </body>
+</html>
